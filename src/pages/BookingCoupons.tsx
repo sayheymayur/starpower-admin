@@ -8,6 +8,7 @@ import {
   CreateBookingCouponInput,
 } from "../services/api";
 import BookingPricingSection from "../components/BookingPricingSection";
+import InstantPricingSection from "../components/InstantPricingSection";
 import Badge from "../components/ui/badge";
 import Button from "../components/ui/button/Button";
 import Input from "../components/form/input/InputField";
@@ -393,6 +394,8 @@ export default function BookingCoupons() {
       </div>
 
       <BookingPricingSection state={state} onUpdated={() => void fetchCoupons()} />
+
+      <InstantPricingSection />
 
       {/* Main content */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
