@@ -74,6 +74,7 @@ export default function AstroUsers() {
                   <tr>
                     <th className={thClass}>User</th>
                     <th className={thClass}>Contact</th>
+                    <th className={thClass}>Joined</th>
                     <th className={thClass}>Bookings</th>
                     <th className={thClass}>Last booking</th>
                     <th className={thClass}>Birth profile</th>
@@ -91,6 +92,7 @@ export default function AstroUsers() {
                         <p>{u.mobileNo}</p>
                         <p className="text-xs text-gray-500">{u.email ?? '—'}</p>
                       </td>
+                      <td className={tdClass}>{formatAstroDate(u.joinedAt)}</td>
                       <td className={tdClass}>{u.bookingCount}</td>
                       <td className={tdClass}>{formatAstroDate(u.lastBookingAt)}</td>
                       <td className={tdClass}>

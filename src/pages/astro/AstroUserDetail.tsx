@@ -166,6 +166,7 @@ export default function AstroUserDetailPage() {
                 <AstroInfoRow label="Username" value={user.username ? `@${user.username}` : '—'} />
                 <AstroInfoRow label="Gender" value={user.gender ?? '—'} />
                 <AstroInfoRow label="User ID" value={user.userId} mono />
+                <AstroInfoRow label="Joined" value={formatAstroDate(user.joinedAt)} />
                 <AstroInfoRow
                   label="Account status"
                   value={<AstroStatusBadge active={isActive} />}

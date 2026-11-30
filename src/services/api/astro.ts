@@ -77,6 +77,8 @@ export interface AstroUserSummary {
   status: number;
   bookingCount: number;
   lastBookingAt: string | null;
+  /** When they joined StarPower (first StarPower login, birth profile or booking) */
+  joinedAt?: string | null;
   astroProfile: {
     astroUserId: number;
     dob: string | null;
