@@ -18,6 +18,9 @@ import {
   pickDirtyFields,
 } from '../utils/astroProfileUtils';
 
+/** Rates an astrologer may have: ₹50–₹150 in steps of ₹5 (same rule as the server). */
+const ASTRO_RATE_OPTIONS = Array.from({ length: 21 }, (_, i) => 50 + i * 5);
+
 type FormState = {
   fullName: string;
   username: string;
@@ -62,7 +65,8 @@ function toFormState(astro: AstrologerDetail): FormState {
     astrologerStatus: String(astro.status ?? 1),
     yearsOfExperience:
       astro.yearsOfExperience != null ? String(astro.yearsOfExperience) : '',
-    callRate: astro.callRate != null ? String(astro.callRate) : '',
+    // '' = on the admin default (the API returns the effective rate, so check hasOwnRate).
+    callRate: astro.hasOwnRate && astro.callRate != null ? String(Math.round(astro.callRate)) : '',
     chatRate: astro.chatRate != null ? String(astro.chatRate) : '',
     panNo: astro.documents?.panNo ?? '',
     kycStatus:
@@ -105,7 +109,6 @@ function toPatch(current: FormState, initial: FormState): UpdateAstrologerBody {
     body.yearsOfExperience = parseOptionalNumber(current.yearsOfExperience);
   }
   if ('callRate' in dirty) body.callRate = parseOptionalNumber(current.callRate);
-  if ('chatRate' in dirty) body.chatRate = parseOptionalNumber(current.chatRate);
   if ('panNo' in dirty) body.panNo = current.panNo.trim() || null;
   if ('kycStatus' in dirty && current.kycStatus !== '') {
     body.kycStatus = Number(current.kycStatus) as 0 | 1 | 2;
@@ -345,26 +348,18 @@ export default function EditAstrologerProfileModal({
               />
             </div>
             <div>
-              <label className={astroLabelClass}>Call rate (₹/min)</label>
-              <input
-                type="number"
-                min={0}
-                step="0.01"
+              <label className={astroLabelClass}>Rate (₹/min) — Instant and bookings</label>
+              <select
                 value={form.callRate}
                 onChange={(e) => set('callRate', e.target.value)}
                 className={astroFieldClass}
-              />
-            </div>
-            <div>
-              <label className={astroLabelClass}>Chat rate (₹/min)</label>
-              <input
-                type="number"
-                min={0}
-                step="0.01"
-                value={form.chatRate}
-                onChange={(e) => set('chatRate', e.target.value)}
-                className={astroFieldClass}
-              />
+              >
+                <option value="">Admin default</option>
+                {ASTRO_RATE_OPTIONS.map((r) => (
+                  <option key={r} value={String(r)}>₹{r}/min</option>
+                ))}
+              </select>
+              <p className="mt-1 text-xs text-gray-500">Bookings cost rate × minutes. Astrologers can also set this in the app.</p>
             </div>
           </div>
 

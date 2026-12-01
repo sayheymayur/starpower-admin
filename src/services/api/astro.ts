@@ -104,8 +104,11 @@ export interface AstrologerSummary {
   profilePhoto: string | null;
   doctorProfileStatus: number | null;
   yearsOfExperience: number | null;
+  /** Effective per-minute rate: the astrologer's own, or the admin default (see hasOwnRate). */
   callRate: number | null;
   chatRate: number | null;
+  /** False: on the admin default rate (no rate of their own yet). */
+  hasOwnRate?: boolean;
   status: number;
   /** Hidden from public app lists; visible only to testViewerUserIds */
   isTestAstrologer?: boolean;
@@ -306,6 +309,7 @@ export interface UpdateAstrologerBody {
   assessmentCertificate?: string | null;
   qualificationProof?: string | null;
   yearsOfExperience?: number | null;
+  /** ₹50–₹150 in steps of ₹5; null puts the astrologer back on the admin default. */
   callRate?: number | null;
   chatRate?: number | null;
   astrologerStatus?: number | null;

@@ -42,8 +42,7 @@ export default function PendingVerificationCard({
           <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">{astrologer.mobileNo}</p>
           <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
             <span>{astrologer.yearsOfExperience ?? '—'} yrs exp</span>
-            <span>Call ₹{astrologer.callRate ?? '—'}/min</span>
-            <span>Chat ₹{astrologer.chatRate ?? '—'}/min</span>
+            <span>₹{astrologer.callRate ?? '—'}/min{astrologer.hasOwnRate ? '' : ' (default)'}</span>
             {docs?.panNo && <span className="font-mono">PAN {docs.panNo}</span>}
           </div>
           <div className="mt-2 flex flex-wrap items-center gap-2">

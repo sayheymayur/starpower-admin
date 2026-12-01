@@ -124,7 +124,9 @@ export default function BookingPricingSection({ state, onUpdated }: Props) {
       <div className="border-b border-gray-200 px-5 py-4 dark:border-gray-700">
         <h2 className="font-semibold text-gray-900 dark:text-white">Session pricing</h2>
         <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
-          Global checkout MRP for astrologer bookings (call & chat). Not per-astrologer rates.
+          A booking costs the astrologer's per-minute rate × the booked minutes, then coupon and GST.
+          15-minute bookings run 20 minutes (5 bonus minutes, not charged). The preview uses the default rate;
+          the base price below no longer sets booking prices.
         </p>
       </div>
 
@@ -143,7 +145,7 @@ export default function BookingPricingSection({ state, onUpdated }: Props) {
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           <div className="space-y-4">
             <div>
-              <Label>Base price (pre-GST MRP)</Label>
+              <Label>Base price (pre-GST MRP) — not used for bookings any more</Label>
               <div className="relative mt-1.5">
                 <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-gray-500">
                   ₹

@@ -239,20 +239,13 @@ export default function AstroAstrologerDetailPage() {
             <AstroSectionCard title="Rates & pricing">
               <div>
                 <AstroInfoRow
-                  label="Call rate"
+                  label="Rate"
                   value={
                     astro.callRate != null ? (
-                      <span>{formatINR(astro.callRate)}<span className="text-gray-400 font-normal">/min</span></span>
-                    ) : (
-                      '—'
-                    )
-                  }
-                />
-                <AstroInfoRow
-                  label="Chat rate"
-                  value={
-                    astro.chatRate != null ? (
-                      <span>{formatINR(astro.chatRate)}<span className="text-gray-400 font-normal">/min</span></span>
+                      <span>
+                        {formatINR(astro.callRate)}<span className="text-gray-400 font-normal">/min</span>
+                        <span className="ml-2 text-xs font-normal text-gray-500">{astro.hasOwnRate ? 'own rate' : 'admin default'}</span>
+                      </span>
                     ) : (
                       '—'
                     )
@@ -269,18 +262,18 @@ export default function AstroAstrologerDetailPage() {
               </div>
               <div className="mt-4 grid grid-cols-2 gap-3">
                 <div className="rounded-xl bg-brand-50 px-4 py-3 text-center dark:bg-brand-950/30">
-                  <p className="text-xs text-gray-500 dark:text-gray-400">Call</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">Instant</p>
                   <p className="mt-0.5 text-lg font-bold text-brand-700 dark:text-brand-400">
                     {astro.callRate != null ? formatINR(astro.callRate) : '—'}
                   </p>
                   <p className="text-[10px] text-gray-400">per minute</p>
                 </div>
                 <div className="rounded-xl bg-sky-50 px-4 py-3 text-center dark:bg-sky-950/30">
-                  <p className="text-xs text-gray-500 dark:text-gray-400">Chat</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">15-min booking</p>
                   <p className="mt-0.5 text-lg font-bold text-sky-700 dark:text-sky-400">
-                    {astro.chatRate != null ? formatINR(astro.chatRate) : '—'}
+                    {astro.callRate != null ? formatINR(astro.callRate * 15) : '—'}
                   </p>
-                  <p className="text-[10px] text-gray-400">per minute</p>
+                  <p className="text-[10px] text-gray-400">+ GST · runs 20 min (5 bonus)</p>
                 </div>
               </div>
             </AstroSectionCard>

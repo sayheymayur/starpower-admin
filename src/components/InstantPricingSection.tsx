@@ -67,10 +67,11 @@ export default function InstantPricingSection() {
   return (
     <div className="rounded-xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800 overflow-hidden">
       <div className="border-b border-gray-200 px-5 py-4 dark:border-gray-700">
-        <h2 className="font-semibold text-gray-900 dark:text-white">Instant call rate</h2>
+        <h2 className="font-semibold text-gray-900 dark:text-white">Default astrologer rate</h2>
         <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
-          Per-minute price for Instant calls and chats, the same for every astrologer. Shown in the app and
-          charged to the user. Calls already in progress keep the rate they started with.
+          Per-minute rate for astrologers who have not set their own (they choose ₹50–₹150 in steps of ₹5,
+          in the app or on their admin page). It prices Instant calls and bookings (rate × minutes).
+          Calls already in progress keep the rate they started with.
         </p>
       </div>
 

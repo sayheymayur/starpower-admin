@@ -293,9 +293,9 @@ export default function AstroAstrologers() {
                         </td>
                         <td className={tdClass}>{a.yearsOfExperience ?? '—'} yrs</td>
                         <td className={tdClass}>
-                          <span className="text-xs">Call ₹{a.callRate ?? '—'}</span>
+                          <span className="text-xs">₹{a.callRate ?? '—'}/min</span>
                           <br />
-                          <span className="text-xs">Chat ₹{a.chatRate ?? '—'}</span>
+                          <span className="text-[10px] text-gray-400">{a.hasOwnRate ? 'own rate' : 'default'}</span>
                         </td>
                         <td className={tdClass}>{formatAstrologerBookings(a.stats)}</td>
                         <td className={tdClass}><DocIcons documents={a.documents} variant="astrologer" /></td>
