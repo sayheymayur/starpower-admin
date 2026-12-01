@@ -207,7 +207,7 @@ const navSections: NavSection[] = [
         icon: <TableIcon />,
         name: "Configuration",
         subItems: [
-          { name: "App config", path: "/app-configuration", scope: "app.config:read" },
+          { name: "App config", path: "/astro/app-config", scope: "app.config:read" },
           { name: "Booking checkout", path: "/booking-coupons", scope: "booking.coupons:read" },
         ],
       },

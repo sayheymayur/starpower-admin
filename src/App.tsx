@@ -13,6 +13,7 @@ import AstroAstrologerDetail from "./pages/astro/AstroAstrologerDetail";
 import AstroBookings from "./pages/astro/AstroBookings";
 import AstroBookingDetail from "./pages/astro/AstroBookingDetail";
 import AstroCoupons from "./pages/astro/AstroCoupons";
+import AstroAppConfig from "./pages/astro/AstroAppConfig";
 import AstroTransactions from "./pages/astro/AstroTransactions";
 import AstroTransactionDetail from "./pages/astro/AstroTransactionDetail";
 import AstroPayouts from "./pages/astro/AstroPayouts";
@@ -85,6 +86,7 @@ export default function App() {
             <Route path="/astro/call-recordings" element={<AstroCallRecordings />} />
             <Route path="/astro/call-recordings/:recordingId" element={<AstroCallRecordingDetail />} />
             <Route path="/astro/coupons" element={<AstroCoupons />} />
+            <Route path="/astro/app-config" element={<AstroAppConfig />} />
             <Route path="/astro/transactions" element={<AstroTransactions />} />
             <Route path="/astro/transactions/:transactionId" element={<AstroTransactionDetail />} />
             <Route path="/astro/payouts/earnings/:userId" element={<AstroEarningsDetail />} />
