@@ -4,7 +4,10 @@ import {
   appBannersAPI,
   BANNER_IMAGE_MAX_BYTES,
   BANNER_IMAGE_TYPES,
+  BANNER_SCREEN_LABELS,
+  BANNER_SCREENS,
   type AppBanner,
+  type BannerScreen,
 } from '../../services/api/appBanners';
 import {
   AstroAlert,
@@ -22,6 +25,7 @@ import { astroFieldClass, astroLabelClass } from './utils/astroProfileUtils';
 type FormState = {
   id: string | null;
   name: string;
+  screen: BannerScreen | '';
   never: boolean;
   expiryDate: string;
   /** New image as a data URL (only when picked). */
@@ -30,7 +34,7 @@ type FormState = {
   preview: string | null;
 };
 
-const emptyForm: FormState = { id: null, name: '', never: true, expiryDate: '', image: null, preview: null };
+const emptyForm: FormState = { id: null, name: '', screen: '', never: true, expiryDate: '', image: null, preview: null };
 
 function readAsDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -61,6 +65,8 @@ export default function AstroAppConfig() {
   const [form, setForm] = useState<FormState | null>(null);
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const [screenFilter, setScreenFilter] = useState<BannerScreen | 'all'>('all');
+  const shown = screenFilter === 'all' ? banners : banners.filter((b) => b.screen === screenFilter);
 
   const load = useCallback(async () => {
     try {
@@ -80,7 +86,8 @@ export default function AstroAppConfig() {
 
   const openAdd = () => {
     setFormError(null);
-    setForm({ ...emptyForm });
+    // Adding while a screen is filtered: start on that screen.
+    setForm({ ...emptyForm, screen: screenFilter === 'all' ? '' : screenFilter });
   };
 
   const openEdit = (b: AppBanner) => {
@@ -88,6 +95,7 @@ export default function AstroAppConfig() {
     setForm({
       id: b.id,
       name: b.name,
+      screen: b.screen,
       never: b.expiryDate == null,
       expiryDate: b.expiryDate ?? '',
       image: null,
@@ -118,6 +126,8 @@ export default function AstroAppConfig() {
     if (!form) return;
     const name = form.name.trim();
     if (!name) return setFormError('Name is required.');
+    if (!form.screen) return setFormError('Choose the screen the banner shows on.');
+    const screen = form.screen;
     if (!form.id && !form.image) return setFormError('Choose an image.');
     if (!form.never && !form.expiryDate) return setFormError('Pick an expiry date, or choose Never.');
     const expiryDate = form.never ? null : form.expiryDate;
@@ -125,10 +135,10 @@ export default function AstroAppConfig() {
       setSaving(true);
       setFormError(null);
       if (form.id) {
-        await appBannersAPI.update(form.id, { name, expiryDate, ...(form.image ? { image: form.image } : {}) });
+        await appBannersAPI.update(form.id, { name, screen, expiryDate, ...(form.image ? { image: form.image } : {}) });
         setSuccess(`Saved "${name}".`);
       } else {
-        await appBannersAPI.create({ name, expiryDate, image: form.image! });
+        await appBannersAPI.create({ name, screen, expiryDate, image: form.image! });
         setSuccess(`Added "${name}".`);
       }
       setForm(null);
@@ -181,6 +191,26 @@ export default function AstroAppConfig() {
                   placeholder="e.g. Diwali offer"
                   className={astroFieldClass}
                 />
+              </div>
+              <div>
+                <label className={astroLabelClass}>Screen</label>
+                <div className="flex flex-wrap gap-2">
+                  {BANNER_SCREENS.map((sc) => (
+                    <button
+                      key={sc}
+                      type="button"
+                      onClick={() => setForm({ ...form, screen: sc })}
+                      className={`rounded-lg border px-3 py-1.5 text-sm ${
+                        form.screen === sc
+                          ? 'border-brand-600 bg-brand-600 text-white'
+                          : 'border-gray-300 text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800'
+                      }`}
+                    >
+                      {BANNER_SCREEN_LABELS[sc]}
+                    </button>
+                  ))}
+                </div>
+                <p className="mt-1 text-xs text-gray-500">The app screen this banner appears on.</p>
               </div>
               <div>
                 <label className={astroLabelClass}>Expiry</label>
@@ -256,13 +286,36 @@ export default function AstroAppConfig() {
         <div className="border-b border-brand-100 px-5 py-4 dark:border-brand-900/40">
           <h2 className="font-semibold text-gray-900 dark:text-white">Custom banners</h2>
           <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
-            Sent to the app with its config (newest first). Only banners that have not expired are sent.
+            Sent to the app with its config, by screen (newest first). Only banners that have not expired are sent.
           </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {(['all', ...BANNER_SCREENS] as const).map((sc) => {
+              const count = sc === 'all' ? banners.length : banners.filter((b) => b.screen === sc).length;
+              return (
+                <button
+                  key={sc}
+                  type="button"
+                  onClick={() => setScreenFilter(sc)}
+                  className={`rounded-full px-3 py-1 text-xs font-medium ${
+                    screenFilter === sc
+                      ? 'bg-brand-600 text-white'
+                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300'
+                  }`}
+                >
+                  {sc === 'all' ? 'All' : BANNER_SCREEN_LABELS[sc]} ({count})
+                </button>
+              );
+            })}
+          </div>
         </div>
         {loading ? (
           <p className="p-8 text-center text-gray-500">Loading…</p>
-        ) : banners.length === 0 ? (
-          <p className="p-8 text-center text-gray-500">No banners yet. Add one to show it in the app.</p>
+        ) : shown.length === 0 ? (
+          <p className="p-8 text-center text-gray-500">
+            {banners.length === 0
+              ? 'No banners yet. Add one to show it in the app.'
+              : `No ${screenFilter === 'all' ? '' : BANNER_SCREEN_LABELS[screenFilter] + ' '}banners.`}
+          </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-brand-100 dark:divide-brand-900/40">
@@ -270,13 +323,14 @@ export default function AstroAppConfig() {
                 <tr>
                   <th className={thClass}>Image</th>
                   <th className={thClass}>Name</th>
+                  <th className={thClass}>Screen</th>
                   <th className={thClass}>Expiry</th>
                   <th className={thClass}>ID</th>
                   <th className={thClass}></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-brand-50 dark:divide-brand-900/20">
-                {banners.map((b) => (
+                {shown.map((b) => (
                   <tr key={b.id} className={b.active ? '' : 'opacity-60'}>
                     <td className={tdClass}>
                       <a href={b.imageUrl} target="_blank" rel="noreferrer">
@@ -286,6 +340,7 @@ export default function AstroAppConfig() {
                     <td className={tdClass}>
                       <p className="font-medium text-gray-900 dark:text-white">{b.name}</p>
                     </td>
+                    <td className={tdClass}>{BANNER_SCREEN_LABELS[b.screen] ?? b.screen}</td>
                     <td className={tdClass}>
                       {formatExpiry(b)}
                       {!b.active && (
