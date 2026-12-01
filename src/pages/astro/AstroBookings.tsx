@@ -17,6 +17,7 @@ import {
   astroBtnOutline,
   astroCard,
   formatAstroDate,
+  SessionDuration,
   formatINR,
   thClass,
   tdClass,
@@ -123,6 +124,7 @@ export default function AstroBookings() {
                     <th className={thClass}>Type</th>
                     <th className={thClass}>Status</th>
                     <th className={thClass}>Scheduled</th>
+                    <th className={thClass}>Duration</th>
                     <th className={thClass}>Payment</th>
                     <th className={thClass}>Ended by</th>
                     <th className={thClass}>Rating</th>
@@ -145,6 +147,7 @@ export default function AstroBookings() {
                         )}
                       </td>
                       <td className={tdClass}>{formatAstroDate(b.startDateTime)}</td>
+                      <td className={tdClass}><SessionDuration start={b.startDateTime} end={b.endDateTime} bookedMinutes={b.durationMinutes} /></td>
                       <td className={tdClass}>
                         {b.payment ? (
                           <div>

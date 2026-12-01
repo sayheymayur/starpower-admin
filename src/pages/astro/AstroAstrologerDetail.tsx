@@ -26,6 +26,7 @@ import {
   astroCard,
   formatAstrologerBookings,
   formatAstroDate,
+  SessionDuration,
   formatINR,
   tdClass,
   thClass,
@@ -318,6 +319,7 @@ export default function AstroAstrologerDetailPage() {
                       <th className={thClass}>Status</th>
                       <th className={thClass}>Payment</th>
                       <th className={thClass}>Scheduled</th>
+                      <th className={thClass}>Duration</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-brand-50 dark:divide-brand-900/20">
@@ -356,6 +358,7 @@ export default function AstroAstrologerDetailPage() {
                           <PaymentStatusBadge status={b.payment?.status} />
                         </td>
                         <td className={tdClass}>{formatAstroDate(b.startDateTime)}</td>
+                        <td className={tdClass}><SessionDuration start={b.startDateTime} end={b.endDateTime} bookedMinutes={b.durationMinutes} /></td>
                       </tr>
                     ))}
                   </tbody>

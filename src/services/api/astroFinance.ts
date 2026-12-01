@@ -127,6 +127,9 @@ export interface AstroCompletedSession {
   sessionType: 1 | 2 | number | null;
   startDateTime: string;
   endDateTime: string;
+  /** Booked length (minutes); instant sessions have none. */
+  durationMinutes?: number | null;
+  billedMinutes?: number | null;
   userName: string;
   paidAmountExGst: number;
   gstAmount: number;

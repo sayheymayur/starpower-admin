@@ -18,6 +18,7 @@ import {
   astroBtnOutlineSm,
   astroCard,
   formatAstroDate,
+  SessionDuration,
   formatCommissionRate,
   formatINR,
   formatPayoutRemark,
@@ -249,6 +250,7 @@ export default function AstroEarningsDetailPage() {
                     <th className={thClass}>Type</th>
                     <th className={thClass}>User</th>
                     <th className={thClass}>Ended</th>
+                    <th className={thClass}>Duration</th>
                     <th className={thClass}>Pre-GST</th>
                     <th className={thClass}>Earning</th>
                   </tr>
@@ -282,6 +284,7 @@ export default function AstroEarningsDetailPage() {
                       </td>
                       <td className={tdClass}>{s.userName}</td>
                       <td className={tdClass}>{formatAstroDate(s.endDateTime)}</td>
+                      <td className={tdClass}><SessionDuration start={s.startDateTime} end={s.endDateTime} bookedMinutes={s.kind === 'instant' ? null : s.durationMinutes} /></td>
                       <td className={tdClass}>{formatINR(s.paidAmountExGst)}</td>
                       <td className={tdClass}>
                         <div className="flex flex-wrap items-center gap-2">

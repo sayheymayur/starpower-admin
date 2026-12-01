@@ -157,6 +157,8 @@ export interface AstroBooking {
   requestDateTime: string;
   startDateTime: string | null;
   endDateTime: string | null;
+  /** Booked length (minutes). */
+  durationMinutes?: number | null;
   remark?: string | null;
   isCancelledByServer?: boolean | number | null;
   /** Detail endpoint only. */

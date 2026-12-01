@@ -332,6 +332,32 @@ export function formatCallDuration(seconds: number | null | undefined) {
   return m > 0 ? `${m}m ${s}s` : `${s}s`;
 }
 
+/**
+ * How long a session ran (end − start; a booking's start is its slot, which is when its timer
+ * starts) over its booked length. Not ended yet: the booked length only.
+ */
+export function SessionDuration({
+  start,
+  end,
+  bookedMinutes,
+}: {
+  start: string | null | undefined;
+  end: string | null | undefined;
+  bookedMinutes?: number | null;
+}) {
+  const booked = bookedMinutes != null && Number(bookedMinutes) > 0 ? `${bookedMinutes} min` : null;
+  const ms = start && end ? new Date(end).getTime() - new Date(start).getTime() : NaN;
+  if (!Number.isFinite(ms) || ms < 0) {
+    return booked ? <span className="text-xs text-gray-500">{booked} booked</span> : <span className="text-gray-400">—</span>;
+  }
+  return (
+    <span className="whitespace-nowrap">
+      <span className="font-medium text-gray-900 dark:text-white">{formatCallDuration(ms / 1000)}</span>
+      {booked && <span className="text-xs text-gray-500"> / {booked}</span>}
+    </span>
+  );
+}
+
 export function PaymentStatusBadge({
   status,
 }: {
