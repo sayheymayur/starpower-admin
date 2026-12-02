@@ -86,6 +86,12 @@ const navSections: NavSection[] = [
     ],
   },
   {
+    label: 'App',
+    items: [
+      { name: 'App config (banners)', path: '/astro/app-config', scopes: ['astro.app-banners:read', 'astro.*:read'] },
+    ],
+  },
+  {
     label: 'Test accounts',
     items: [
       { name: 'Test overview', path: '/astro', test: true, scopes: ['astro.analytics.overview:read', 'astro.*:read'] },
