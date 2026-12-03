@@ -340,12 +340,21 @@ export function SessionDuration({
   start,
   end,
   bookedMinutes,
+  bonusMinutes,
 }: {
   start: string | null | undefined;
   end: string | null | undefined;
   bookedMinutes?: number | null;
+  /** Free minutes on top of the booked length (15-minute bookings run 20). */
+  bonusMinutes?: number | null;
 }) {
-  const booked = bookedMinutes != null && Number(bookedMinutes) > 0 ? `${bookedMinutes} min` : null;
+  const bonus = bonusMinutes != null && Number(bonusMinutes) > 0 ? Number(bonusMinutes) : 0;
+  const booked =
+    bookedMinutes != null && Number(bookedMinutes) > 0
+      ? bonus > 0
+        ? `${bookedMinutes} + ${bonus} min`
+        : `${bookedMinutes} min`
+      : null;
   const ms = start && end ? new Date(end).getTime() - new Date(start).getTime() : NaN;
   if (!Number.isFinite(ms) || ms < 0) {
     return booked ? <span className="text-xs text-gray-500">{booked} booked</span> : <span className="text-gray-400">—</span>;

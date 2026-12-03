@@ -211,6 +211,10 @@ export default function AstroBookingDetailPage() {
   }
 
   const duration = formatDuration(booking.startDateTime, booking.endDateTime);
+  const bookedLength =
+    booking.durationMinutes != null && Number(booking.durationMinutes) > 0
+      ? `${booking.durationMinutes}${Number(booking.bonusMinutes) > 0 ? ` + ${booking.bonusMinutes}` : ''} min`
+      : null;
   const isCall = booking.sessionType === 1;
   const payable = booking.payment?.payableAmount ?? (booking.payment
     ? booking.payment.amount + (booking.payment.gstAmount ?? 0)
@@ -351,6 +355,7 @@ export default function AstroBookingDetailPage() {
               {duration && (
                 <div className="ml-6 rounded-lg bg-brand-50 px-4 py-2 text-sm text-brand-800 dark:bg-brand-950/30 dark:text-brand-300">
                   Session duration: <strong>{duration}</strong>
+                  {bookedLength && <span className="ml-1 text-xs opacity-80">(booked {bookedLength})</span>}
                 </div>
               )}
             </div>
@@ -475,6 +480,7 @@ export default function AstroBookingDetailPage() {
               {cancelledByServer && (
                 <AstroInfoRow label="Cancel source" value="Admin / server" />
               )}
+              {bookedLength && <AstroInfoRow label="Booked length" value={bookedLength} />}
               {duration && <AstroInfoRow label="Duration" value={duration} />}
               {isCompleted && (
                 <AstroInfoRow label="Ended by" value={<EndedByText endedBy={booking.endedBy} endReason={booking.endReason} />} />

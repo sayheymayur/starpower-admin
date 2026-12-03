@@ -351,7 +351,7 @@ export default function AstroAstrologerDetailPage() {
                           <PaymentStatusBadge status={b.payment?.status} />
                         </td>
                         <td className={tdClass}>{formatAstroDate(b.startDateTime)}</td>
-                        <td className={tdClass}><SessionDuration start={b.startDateTime} end={b.endDateTime} bookedMinutes={b.durationMinutes} /></td>
+                        <td className={tdClass}><SessionDuration start={b.startDateTime} end={b.endDateTime} bookedMinutes={b.durationMinutes} bonusMinutes={b.bonusMinutes} /></td>
                       </tr>
                     ))}
                   </tbody>

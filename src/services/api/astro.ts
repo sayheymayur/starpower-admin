@@ -162,6 +162,8 @@ export interface AstroBooking {
   endDateTime: string | null;
   /** Booked length (minutes). */
   durationMinutes?: number | null;
+  /** Free minutes on top of the booked length (15-minute bookings: 5). */
+  bonusMinutes?: number | null;
   remark?: string | null;
   isCancelledByServer?: boolean | number | null;
   /** Detail endpoint only. */
